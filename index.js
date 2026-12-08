@@ -7,7 +7,22 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use("/api", require("./routers/api"));
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "API Komik JWT berjalan dengan baik" });
+});
+
+app.use(
+  "/api",
+  async (req, res, next) => {
+    try {
+      await connectDatabase();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  },
+  require("./routers/api")
+);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Endpoint tidak ditemukan" });

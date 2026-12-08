@@ -15,6 +15,7 @@ const production = {
   dialectOptions: {
     ssl: {
       require: true,
+      rejectUnauthorized: false,
     },
   },
 };
