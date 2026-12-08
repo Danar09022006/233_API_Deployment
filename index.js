@@ -17,18 +17,27 @@ app.use(async (req, res, next) => {
       if (!databasePromise) {
         databasePromise = connectDatabase();
       }
+
       await databasePromise;
+
       databaseReady = true;
     }
+
     next();
   } catch (error) {
-    console.error("Koneksi database gagal:", error.message);
+    console.error("Database connection error:", error.message);
+
     databasePromise = null;
-    return res.status(500).json({ message: "Koneksi database gagal" });
+
+    return res.status(500).json({
+      message: "Database connection error",
+    });
   }
 });
 
 app.use("/api", require("./routers/api"));
+
+module.exports = app;
 
 app.use((req, res) => {
   res.status(404).json({ message: "Endpoint tidak ditemukan" });
