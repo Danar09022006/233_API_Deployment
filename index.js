@@ -1,5 +1,5 @@
 const express = require("express");
-const connectDatabase = require("./config/db");
+const { connectDatabase } = require("./config/db");
 const app = express();
 const PORT = process.env.PORT;
 
@@ -28,6 +28,6 @@ app.use(async (req, res, next) => {
   }
 });
 
-app.use("/api", require("./routes/api"));
+app.use("/api", require("./routers/api"));
 
 module.exports = app;
